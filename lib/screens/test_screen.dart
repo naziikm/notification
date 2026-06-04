@@ -204,6 +204,21 @@ class _TestScreenState extends State<TestScreen> {
               onPressed: _stopService,
               child: const Text('Stop Service'),
             ),
+            const SizedBox(height: 8),
+            FilledButton.tonal(
+              onPressed: () {
+                AppBackgroundService.reconnectMqtt();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('MQTT reconnect requested')),
+                );
+              },
+              child: const Text('Reconnect MQTT'),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Phone must be on same Wi‑Fi as MQTT broker (${MqttConfig.brokerHost})',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
             const SizedBox(height: 24),
             Text(
               'Last Received Notification',

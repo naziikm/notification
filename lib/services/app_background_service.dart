@@ -49,9 +49,12 @@ class AppBackgroundService {
   static Future<void> start({required String employeeId}) async {
     final isRunning = await _service.isRunning();
     if (!isRunning) {
+      // onStart reads employee from SessionStorage — avoid double connect.
       await _service.startService();
+      await Future<void>.delayed(const Duration(milliseconds: 1000));
+    } else {
+      _service.invoke('set_employee', {'employee_id': employeeId});
     }
-    _service.invoke('set_employee', {'employee_id': employeeId});
   }
 
   static Future<void> stop() async {
